@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self'; connect-src *; img-src 'self' data: https:; font-src https://fonts.gstatic.com;"
+    />
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+    <title>Pogoda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="config.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="backdrop backdrop-one"></div>
+    <div class="backdrop backdrop-two"></div>
+
+    <main class="app-shell" id="appShell">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="eyebrow">LG webOS Weather</p>
+          <h1>Pogoda</h1>
+          <div class="meta-line">
+            <span id="cityName">—</span>
+            <span class="separator">•</span>
+            <span id="clock">--:--</span>
+            <span class="separator">•</span>
+            <span id="lastUpdated">Oczekiwanie na dane</span>
+          </div>
+        </div>
+
+        <div class="status-cluster">
+          <div class="status-chip" id="owmStatusChip">
+            <span class="status-dot"></span>
+            <span>OpenWeatherMap</span>
+          </div>
+          <div class="status-chip" id="haStatusChip">
+            <span class="status-dot"></span>
+            <span>Home Assistant</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <article class="panel panel-current">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-label">Aktualnie na zewnątrz</p>
+              <h2 id="weatherSummary">Ładowanie pogody…</h2>
+            </div>
+            <div class="weather-mark" id="weatherEmoji">☀️</div>
+          </div>
+
+          <div class="current-row">
+            <div class="temperature-block">
+              <div class="temperature-value" id="currentTemp">--</div>
+              <div class="temperature-subtitle" id="currentFeelsLike">Odczuwalna --</div>
+            </div>
+            <div class="current-details">
+              <div class="detail-card detail-card-wide">
+                <span class="detail-label">Opis</span>
+                <span class="detail-value" id="currentDescription">—</span>
+              </div>
+              <div class="detail-grid">
+                <div class="detail-card">
+                  <span class="detail-label">Wilgotność</span>
+                  <span class="detail-value" id="currentHumidity">—</span>
+                </div>
+                <div class="detail-card">
+                  <span class="detail-label">Wiatr</span>
+                  <span class="detail-value" id="currentWind">—</span>
+                </div>
+                <div class="detail-card">
+                  <span class="detail-label">UV</span>
+                  <span class="detail-value" id="currentUvi">—</span>
+                </div>
+                <div class="detail-card">
+                  <span class="detail-label">Ciśnienie</span>
+                  <span class="detail-value" id="currentPressure">—</span>
+                </div>
+                <div class="detail-card">
+                  <span class="detail-label">Widoczność</span>
+                  <span class="detail-value" id="currentVisibility">—</span>
+                </div>
+                <div class="detail-card">
+                  <span class="detail-label">Zakres dnia</span>
+                  <span class="detail-value" id="todayRange">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel panel-sensors">
+          <div class="panel-heading panel-heading-compact">
+            <div>
+              <h2>Czujniki Lokalne</h2>
+            </div>
+            <span class="panel-hint"></span>
+          </div>
+          <div class="sensor-grid" id="sensorGrid"></div>
+        </article>
+      </section>
+
+      <section id="hourlyContainer" class="panel panel-forecast" style="margin-top: 22px;">
+        <div class="panel-heading panel-heading-compact">
+          <div>
+            <p class="panel-label">Następne 24 godziny</p>
+            <h2>Prognoza godzinowa</h2>
+          </div>
+        </div>
+        <div class="hourly-strip" id="hourlyForecast"></div>
+      </section>
+
+      <section id="dailyContainer" class="panel panel-forecast" style="margin-top: 22px;">
+        <div class="panel-heading panel-heading-compact daily-heading">
+          <div>
+            <p class="panel-label">7 dni</p>
+            <h2>Prognoza dzienna</h2>
+          </div>
+        </div>
+        <div class="daily-list" id="dailyForecast"></div>
+      </section>
+
+    </main>
+  </body>
+</html>

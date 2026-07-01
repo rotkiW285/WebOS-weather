@@ -1,0 +1,581 @@
+:root {
+  color-scheme: dark;
+  --bg: #07111f;
+  --bg-soft: rgba(10, 18, 35, 0.76);
+  --panel: rgba(8, 18, 35, 0.72);
+  --panel-border: rgba(152, 190, 255, 0.22);
+  --text: #edf4ff;
+  --muted: rgba(227, 238, 255, 0.68);
+  --faint: rgba(227, 238, 255, 0.42);
+  --accent: #5fd3ff;
+  --accent-strong: #8fe0ff;
+  --good: #6de39a;
+  --warn: #ffd97a;
+  --bad: #ff7f99;
+  --shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+  --radius-xl: 34px;
+  --radius-lg: 26px;
+  --radius-md: 20px;
+  --radius-sm: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(71, 154, 255, 0.24), transparent 30%),
+    radial-gradient(circle at 80% 10%, rgba(70, 214, 255, 0.18), transparent 28%),
+    radial-gradient(circle at 50% 100%, rgba(3, 79, 155, 0.28), transparent 30%),
+    linear-gradient(135deg, #040a14 0%, #091425 45%, #07101d 100%);
+  color: var(--text);
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 95%);
+}
+
+.backdrop {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.backdrop-one {
+  width: 520px;
+  height: 520px;
+  left: -110px;
+  top: -130px;
+  background: rgba(27, 102, 255, 0.35);
+}
+
+.backdrop-two {
+  width: 420px;
+  height: 420px;
+  right: -90px;
+  bottom: -140px;
+  background: rgba(69, 209, 255, 0.22);
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 34px 40px 28px;
+  display: block;
+  overflow-y: auto;
+}
+
+.topbar,
+.panel,
+.footer-bar {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(24px);
+  margin-bottom: 22px;
+}
+
+.topbar {
+  border-radius: var(--radius-xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 32px;
+}
+
+.eyebrow,
+.panel-label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.brand-block h1,
+.panel-heading h2 {
+  margin: 8px 0 0;
+  font-size: clamp(2rem, 2vw, 2.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.meta-line {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.separator {
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.status-cluster {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 240px;
+  padding: 14px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.status-chip.is-loading .status-dot {
+  background: var(--warn);
+  box-shadow: 0 0 0 6px rgba(255, 217, 122, 0.14);
+}
+
+.status-chip.is-ready .status-dot {
+  background: var(--good);
+  box-shadow: 0 0 0 6px rgba(109, 227, 154, 0.14);
+}
+
+.status-chip.is-error .status-dot {
+  background: var(--bad);
+  box-shadow: 0 0 0 6px rgba(255, 127, 153, 0.14);
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--warn);
+  flex: 0 0 auto;
+}
+
+.hero-grid {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 22px;
+}
+
+.panel {
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  min-height: 0;
+}
+
+.panel-current,
+.panel-forecast,
+.panel-sensors {
+  overflow: hidden;
+}
+
+.panel-current {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.panel-heading-compact h2 {
+  font-size: clamp(1.5rem, 1.35vw, 2.05rem);
+}
+
+.panel-hint {
+  color: var(--faint);
+  font-size: 0.94rem;
+  margin-top: 8px;
+}
+
+.weather-mark {
+  width: 104px;
+  height: 104px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(111, 200, 255, 0.22), rgba(255, 255, 255, 0.08));
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.current-row {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: 22px;
+  margin-top: 24px;
+  min-height: 0;
+  flex: 1;
+}
+
+.temperature-block {
+  padding: 18px 14px 18px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.temperature-value {
+  font-size: clamp(7.2rem, 8vw, 10.2rem);
+  line-height: 0.92;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+}
+
+.temperature-value::after {
+  content: "°C";
+  font-size: 0.56em;
+  vertical-align: top;
+  color: var(--accent-strong);
+}
+
+.temperature-subtitle {
+  color: var(--muted);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.current-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.detail-card {
+  border-radius: var(--radius-md);
+  padding: 18px 18px 16px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 98px;
+}
+
+.detail-card-wide {
+  min-height: 110px;
+}
+
+.detail-label {
+  color: var(--faint);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.detail-value {
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.panel-forecast {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hourly-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(98px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+}
+
+.hourly-card,
+.daily-card,
+.sensor-card {
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+/* Spatial navigation focus ring */
+.hourly-card:focus,
+.daily-card:focus,
+.sensor-card:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+.hourly-card {
+  min-height: 144px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  scroll-snap-align: start;
+}
+
+.hourly-time,
+.daily-date,
+.daily-desc,
+.sensor-unit {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.hourly-icon {
+  font-size: 1.9rem;
+}
+
+.hourly-temp {
+  font-size: 1.46rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.hourly-temp::after,
+.daily-min::after,
+.daily-max::after {
+  content: "°C";
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.hourly-temp.unitless::after,
+.daily-min.unitless::after,
+.daily-max.unitless::after {
+  content: "";
+}
+
+.daily-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  flex: 1;
+}
+
+.daily-list {
+  display: grid;
+  gap: 10px;
+  min-height: 0;
+}
+
+.daily-card {
+  display: grid;
+  grid-template-columns: 1.15fr auto auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.daily-day {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.daily-icon {
+  font-size: 1.55rem;
+}
+
+.daily-range {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  justify-self: end;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.daily-min {
+  color: var(--muted);
+}
+
+.daily-max {
+  color: var(--text);
+}
+
+.panel-sensors {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  flex: 1;
+}
+
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sensor-card {
+  min-height: 150px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sensor-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sensor-icon {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.sensor-label {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.sensor-value-container {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.sensor-value {
+  margin-top: 8px;
+  font-size: clamp(1.9rem, 2vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.sensor-unit {
+  color: var(--accent-strong);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.sensor-note {
+  color: var(--faint);
+  font-size: 0.84rem;
+  margin-top: 10px;
+}
+
+.footer-bar {
+  border-radius: 999px;
+  padding: 16px 24px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.96rem;
+}
+
+.is-loading .status-dot,
+.is-ready .status-dot,
+.is-error .status-dot {
+  transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+.empty-state {
+  color: var(--muted);
+  font-size: 1rem;
+  padding: 14px 0;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(157, 201, 255, 0.3);
+  border-radius: 999px;
+}
+
+@media (max-width: 1600px) {
+  .sensor-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1200px) {
+  .app-shell {
+    padding: 22px;
+  }
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .status-cluster {
+    align-items: flex-start;
+  }
+  .current-row {
+    grid-template-columns: 1fr;
+  }
+  .sensor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .daily-card {
+    grid-template-columns: 1fr auto;
+  }
+  .daily-desc,
+  .daily-icon {
+    display: none;
+  }
+  .sensor-grid {
+    grid-template-columns: 1fr;
+  }
+}
